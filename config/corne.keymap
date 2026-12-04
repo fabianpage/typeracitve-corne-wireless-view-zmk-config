@@ -305,6 +305,18 @@
             bindings = <&komma_strickpunkt>;
             key-positions = <20 31>;
         };
+
+        tmux_left {
+            bindings = <&mo 6>;
+            key-positions = <37 38>;
+            layers = <0>;
+        };
+
+        tmux_right {
+            bindings = <&mo 6>;
+            key-positions = <39 40>;
+            layers = <0>;
+        };
         // END combos
     };
 
@@ -443,6 +455,30 @@
             bindings = <&kp DE_U_UMLAUT &kp DE_N0>;
         };
 
+        ue_lt: ue_lt {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp DE_U_UMLAUT &kp DE_LESS_THAN>;
+        };
+
+        ue_lbrace: ue_lbrace {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp DE_U_UMLAUT &kp LA(DE_N8)>;
+        };
+
+        ue_rbrace: ue_rbrace {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp DE_U_UMLAUT &kp LA(DE_N9)>;
+        };
+
+        ue_gt: ue_gt {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp DE_U_UMLAUT &kp DE_GREATER_THAN>;
+        };
+
         tmux_next_window: tmux_next_window {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -528,7 +564,7 @@
         Nav {
             display-name = "Nav";
             bindings = <
-&tog 5 &vim_split_v &kp END &kp PG_UP &kp PG_DN &kp HOME &kp HOME &kp PG_DN &kp PG_UP &kp END &vim_split_v &tog 5
+&none &vim_split_v &kp END &kp PG_UP &kp PG_DN &kp HOME &kp HOME &kp PG_DN &kp PG_UP &kp END &vim_split_v &none
 &none &vim_split_s &kp LEFT_ARROW &kp DOWN_ARROW &kp UP_ARROW &kp RIGHT_ARROW &kp LEFT_ARROW &kp DOWN_ARROW &kp UP_ARROW &kp RIGHT_ARROW &vim_split_s &none
 &none &none &kp H &kp J &kp K &kp L &kp H &kp J &kp K &kp L &none &none
 &trans &trans &trans &trans &trans &trans
@@ -551,7 +587,7 @@
 &none &trans &kp DE_N3 &kp DE_N2 &kp DE_N1 &kp DE_MINUS &kp DE_MINUS &kp DE_N1 &kp DE_N2 &kp DE_N3 &trans &none
 &none &trans &kp DE_N6 &kp DE_N5 &kp DE_N4 &kp DE_N0 &kp DE_N0 &kp DE_N4 &kp DE_N5 &kp DE_N6 &trans &none
 &none &trans &kp DE_N9 &kp DE_N8 &kp DE_N7 &kp DE_ASTERISK &kp DE_ASTERISK &kp DE_N7 &kp DE_N8 &kp DE_N9 &trans &none
-&none &sl 7 &none &none &sl 7 &none
+&none &sl 5 &none &none &sl 5 &none
             >;
         };
 
@@ -565,26 +601,6 @@
             >;
         };
 
-        Vim {
-            display-name = "Vim";
-            bindings = <
-&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-&trans &trans &trans &trans &trans &trans
-            >;
-        };
-
-        NavVim {
-            display-name = "NavVim";
-            bindings = <
-&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-&trans &trans &kp H &kp J &kp K &kp L &kp H &kp J &kp K &kp L &trans &trans
-&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-&trans &trans &trans &trans &trans &trans
-            >;
-        };
-
         NumMod {
             display-name = "NumMod";
             bindings = <
@@ -592,6 +608,16 @@
 &none &trans &ue6 &ue5 &ue4 &ue0 &ue0 &ue4 &ue5 &ue6 &trans &none
 &none &trans &ue9 &ue8 &ue7 &kp DE_PLUS &kp DE_PLUS &ue7 &ue8 &ue9 &trans &none
 &none &trans &none &none &trans &none
+            >;
+        };
+
+        Tmux {
+            display-name = "Tmux";
+            bindings = <
+&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+&trans &trans &ue_lt &ue_lbrace &ue_rbrace &ue_gt &ue_lt &ue_lbrace &ue_rbrace &ue_gt &trans &trans
+&trans &trans &kp LC(H) &kp LC(J) &kp LC(K) &kp LC(L) &kp LC(H) &kp LC(J) &kp LC(K) &kp LC(L) &trans &trans
+&trans &trans &trans &trans &trans &trans
             >;
         };
         // END keymap
@@ -604,10 +630,6 @@
             if-layers = <1 2>;
             then-layer = <4>;
         };
-
-        NavVim {
-            if-layers = <1 5>;
-            then-layer = <6>;
-        };
     };
 };
+

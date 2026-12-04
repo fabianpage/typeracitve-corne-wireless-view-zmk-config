@@ -46,9 +46,9 @@
         [:none :none :none]]}
      ;; Hold V + sticky sym on either thumb cluster for the Tmux layer.
      {:name "tmux_left" :layers [:BASE]
-      :body ["bindings = <&mo 8>;" "key-positions = <37 38>;"]}
+      :body ["bindings = <&mo 6>;" "key-positions = <37 38>;"]}
      {:name "tmux_right" :layers [:BASE]
-      :body ["bindings = <&mo 8>;" "key-positions = <39 40>;"]})}
+      :body ["bindings = <&mo 6>;" "key-positions = <39 40>;"]})}
    ]
   [:macros
    {:nodes
@@ -143,7 +143,7 @@
        nil]}
      {:name "Nav"
       :left
-      [[[:tog 5] [:vim_split_v] :END :PG_UP :PG_DN :HOME]
+       [[:none [:vim_split_v] :END :PG_UP :PG_DN :HOME]
        [:none [:vim_split_s] :LEFT_ARROW :DOWN_ARROW :UP_ARROW :RIGHT_ARROW]
        [:none :none :H :J :K :L] [:trans :trans :trans]]
       :right-override
@@ -162,30 +162,13 @@
       [[:none :trans :DE_N3 :DE_N2 :DE_N1 :DE_MINUS]
        [:none :trans :DE_N6 :DE_N5 :DE_N4 :DE_N0]
        [:none :trans :DE_N9 :DE_N8 :DE_N7 :DE_ASTERISK]
-       [:none [:sl 7] :none]]}
+        [:none [:sl 5] :none]]}
      {:name "BT"
       :left
       [[:none [:bt :BT_CLR_ALL] [:bt :BT_SEL 2] [:bt :BT_SEL 1] [:bt :BT_SEL 0] [:bt :BT_CLR]]
        [:none :trans :trans :trans [:out :OUT_BLE] :trans]
        [:none [:esc_layerreset] :trans :trans [:out :OUT_USB] [:bootloader]]
        [:trans :trans :trans]]}
-     {:name "Vim"
-      :left
-      [[:trans :trans :trans :trans :trans :trans]
-       [:trans :trans :trans :trans :trans :trans]
-       [:trans :trans :trans :trans :trans :trans]
-       [:trans :trans :trans]]}
-     {:name "NavVim"
-      :left
-      [[:trans :trans :trans :trans :trans :trans]
-       [:trans :trans :H :J :K :L]
-       [:trans :trans :trans :trans :trans :trans]
-       [:trans :trans :trans]]
-      :right-override
-      [nil
-       [:H :J :K :L :* :*]
-       nil
-       nil]}
      {:name "NumMod"
       :left
       [[:none :trans [:ue3] [:ue2] [:ue1] :DE_UNDER]

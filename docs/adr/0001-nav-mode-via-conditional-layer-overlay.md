@@ -1,5 +1,7 @@
 # Nav mode via conditional-layer overlay
 
+**Retired:** `Nav` now provides arrows and `h j k l` on separate rows, without a mode toggle.
+
 To make the four navigation cells switch between arrow keycodes and vim `h j k l`
 under a persistent global toggle, we express **Nav mode** as a `Vim` flag layer
 (index 5, all `&trans`) plus a `NavVim` overlay layer (index 6). A conditional
