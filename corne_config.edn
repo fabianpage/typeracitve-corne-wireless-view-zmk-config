@@ -43,7 +43,12 @@
       [[:none :none :none [:punkt_doppelpunkt]  :none :none]
        [:none :none :none  [:komma_strickpunkt] :none :none]
        [:none :none :none :none :none :none]
-       [:none :none :none]]})}
+        [:none :none :none]]}
+     ;; Hold V + sticky sym on either thumb cluster for the Tmux layer.
+     {:name "tmux_left" :layers [:BASE]
+      :body ["bindings = <&mo 8>;" "key-positions = <37 38>;"]}
+     {:name "tmux_right" :layers [:BASE]
+      :body ["bindings = <&mo 8>;" "key-positions = <39 40>;"]})}
    ]
   [:macros
    {:nodes
@@ -86,7 +91,11 @@
      {:name "ue7", :type :macro, :bindings [:DE_U_UMLAUT :DE_N7]}
      {:name "ue8", :type :macro, :bindings [:DE_U_UMLAUT :DE_N8]}
      {:name "ue9", :type :macro, :bindings [:DE_U_UMLAUT :DE_N9]}
-     {:name "ue0", :type :macro, :bindings [:DE_U_UMLAUT :DE_N0]}
+      {:name "ue0", :type :macro, :bindings [:DE_U_UMLAUT :DE_N0]}
+      {:name "ue_lt", :type :macro, :bindings [:DE_U_UMLAUT :DE_LESS_THAN]}
+      {:name "ue_lbrace", :type :macro, :bindings [:DE_U_UMLAUT [:kp "LA(DE_N8)"]]}
+      {:name "ue_rbrace", :type :macro, :bindings [:DE_U_UMLAUT [:kp "LA(DE_N9)"]]}
+      {:name "ue_gt", :type :macro, :bindings [:DE_U_UMLAUT :DE_GREATER_THAN]}
      {:name "tmux_next_window", :type :macro, :bindings [:DE_U_UMLAUT :DE_N]}
      {:name "tmux_prev_window", :type :macro, :bindings [:DE_U_UMLAUT :DE_P]}
      {:name "vim_split_v", :type :macro, :bindings [[:kp "LC(W)"] :V]}
@@ -182,4 +191,15 @@
       [[:none :trans [:ue3] [:ue2] [:ue1] :DE_UNDER]
        [:none :trans [:ue6] [:ue5] [:ue4] [:ue0]]
        [:none :trans [:ue9] [:ue8] [:ue7] :DE_PLUS]
-       [:none :trans :none]]})}]]}
+        [:none :trans :none]]}
+      {:name "Tmux"
+       :left
+       [[:trans :trans :trans :trans :trans :trans]
+        [:trans :trans [:ue_lt] [:ue_lbrace] [:ue_rbrace] [:ue_gt]]
+        [:trans :trans [:kp "LC(H)"] [:kp "LC(J)"] [:kp "LC(K)"] [:kp "LC(L)"]]
+        [:trans :trans :trans]]
+       :right-override
+       [nil
+        [[:ue_lt] [:ue_lbrace] [:ue_rbrace] [:ue_gt] :* :*]
+        [[:kp "LC(H)"] [:kp "LC(J)"] [:kp "LC(K)"] [:kp "LC(L)"] :* :*]
+        nil]})}]]}
