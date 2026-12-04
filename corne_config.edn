@@ -46,9 +46,9 @@
        [:none :none :none]]}
      ;; Hold V + sticky sym on either thumb cluster for the Tmux layer.
      {:name "tmux_left" :layers [:BASE]
-      :body ["bindings = <&mo 6>;" "key-positions = <37 38>;"]}
+      :body ["bindings = <&mo 6>;" "key-positions = <37 36>;"]}
      {:name "tmux_right" :layers [:BASE]
-      :body ["bindings = <&mo 6>;" "key-positions = <39 40>;"]})}]
+      :body ["bindings = <&mo 6>;" "key-positions = <41 40>;"]})}]
 
   [:macros
    {:nodes

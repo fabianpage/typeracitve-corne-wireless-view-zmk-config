@@ -308,13 +308,13 @@
 
         tmux_left {
             bindings = <&mo 6>;
-            key-positions = <37 38>;
+            key-positions = <37 36>;
             layers = <0>;
         };
 
         tmux_right {
             bindings = <&mo 6>;
-            key-positions = <39 40>;
+            key-positions = <41 40>;
             layers = <0>;
         };
         // END combos
@@ -615,7 +615,7 @@
             display-name = "Tmux";
             bindings = <
 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-&trans &trans &ue_lt &ue_lbrace &ue_rbrace &ue_gt &ue_lt &ue_lbrace &ue_rbrace &ue_gt &trans &trans
+&trans &trans &ue_lt &ue_rbrace &ue_lbrace &ue_gt &ue_lt &ue_rbrace &ue_lbrace &ue_gt &trans &trans
 &trans &trans &kp LC(H) &kp LC(J) &kp LC(K) &kp LC(L) &kp LC(H) &kp LC(J) &kp LC(K) &kp LC(L) &trans &trans
 &trans &trans &trans &trans &trans &trans
             >;
