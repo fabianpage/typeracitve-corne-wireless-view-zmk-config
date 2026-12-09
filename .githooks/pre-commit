@@ -1,2 +1,9 @@
 #!/bin/sh
-exec bb generate
+set -eu
+
+just generate
+
+if ! git diff --quiet -- config/corne.keymap; then
+    echo 'Generated keymap differs from the index. Review and stage config/corne.keymap before committing.' >&2
+    exit 1
+fi

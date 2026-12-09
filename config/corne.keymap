@@ -479,6 +479,42 @@
             bindings = <&kp DE_U_UMLAUT &kp DE_GREATER_THAN>;
         };
 
+        tmux_lt_e: tmux_lt_e {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp DE_LESS_THAN &kp DE_E>;
+        };
+
+        tmux_gt_e: tmux_gt_e {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp DE_GREATER_THAN &kp DE_E>;
+        };
+
+        tmux_lt_p: tmux_lt_p {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp DE_LESS_THAN &kp DE_P>;
+        };
+
+        tmux_gt_p: tmux_gt_p {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp DE_GREATER_THAN &kp DE_P>;
+        };
+
+        tmux_lt_f: tmux_lt_f {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp DE_LESS_THAN &kp DE_F>;
+        };
+
+        tmux_gt_f: tmux_gt_f {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp DE_GREATER_THAN &kp DE_F>;
+        };
+
         tmux_next_window: tmux_next_window {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -614,9 +650,9 @@
         Tmux {
             display-name = "Tmux";
             bindings = <
-&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-&trans &trans &ue_lt &ue_rbrace &ue_lbrace &ue_gt &ue_lt &ue_rbrace &ue_lbrace &ue_gt &trans &trans
-&trans &trans &kp LC(H) &kp LC(J) &kp LC(K) &kp LC(L) &kp LC(H) &kp LC(J) &kp LC(K) &kp LC(L) &trans &trans
+&tmux_lt_e &tmux_gt_e &kp LA(H) &kp LA(J) &kp LA(K) &kp LA(L) &kp LA(H) &kp LA(J) &kp LA(K) &kp LA(L) &tmux_lt_e &tmux_gt_e
+&tmux_lt_p &tmux_gt_p &ue_lt &ue_rbrace &ue_lbrace &ue_gt &ue_lt &ue_rbrace &ue_lbrace &ue_gt &tmux_lt_p &tmux_gt_p
+&tmux_lt_f &tmux_gt_f &kp LC(H) &kp LC(J) &kp LC(K) &kp LC(L) &kp LC(H) &kp LC(J) &kp LC(K) &kp LC(L) &tmux_lt_f &tmux_gt_f
 &trans &trans &trans &trans &trans &trans
             >;
         };

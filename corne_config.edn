@@ -95,7 +95,13 @@
      {:name "ue_lt", :type :macro, :bindings [:DE_U_UMLAUT :DE_LESS_THAN]}
      {:name "ue_lbrace", :type :macro, :bindings [:DE_U_UMLAUT [:kp "LA(DE_N8)"]]}
      {:name "ue_rbrace", :type :macro, :bindings [:DE_U_UMLAUT [:kp "LA(DE_N9)"]]}
-     {:name "ue_gt", :type :macro, :bindings [:DE_U_UMLAUT :DE_GREATER_THAN]}
+      {:name "ue_gt", :type :macro, :bindings [:DE_U_UMLAUT :DE_GREATER_THAN]}
+      {:name "tmux_lt_e", :type :macro, :bindings [:DE_LESS_THAN :DE_E]}
+      {:name "tmux_gt_e", :type :macro, :bindings [:DE_GREATER_THAN :DE_E]}
+      {:name "tmux_lt_p", :type :macro, :bindings [:DE_LESS_THAN :DE_P]}
+      {:name "tmux_gt_p", :type :macro, :bindings [:DE_GREATER_THAN :DE_P]}
+      {:name "tmux_lt_f", :type :macro, :bindings [:DE_LESS_THAN :DE_F]}
+      {:name "tmux_gt_f", :type :macro, :bindings [:DE_GREATER_THAN :DE_F]}
      {:name "tmux_next_window", :type :macro, :bindings [:DE_U_UMLAUT :DE_N]}
      {:name "tmux_prev_window", :type :macro, :bindings [:DE_U_UMLAUT :DE_P]}
      {:name "vim_split_v", :type :macro, :bindings [[:kp "LC(W)"] :V]}
@@ -177,12 +183,12 @@
        [:none :trans :none]]}
      {:name "Tmux"
       :left
-      [[:trans :trans :trans :trans :trans :trans]
-       [:trans :trans [:ue_lt] [:ue_rbrace] [:ue_lbrace] [:ue_gt]]
-       [:trans :trans [:kp "LC(H)"] [:kp "LC(J)"] [:kp "LC(K)"] [:kp "LC(L)"]]
+      [[[:tmux_lt_e] [:tmux_gt_e] [:kp "LA(H)"] [:kp "LA(J)"] [:kp "LA(K)"] [:kp "LA(L)"]]
+       [[:tmux_lt_p] [:tmux_gt_p] [:ue_lt] [:ue_rbrace] [:ue_lbrace] [:ue_gt]]
+       [[:tmux_lt_f] [:tmux_gt_f] [:kp "LC(H)"] [:kp "LC(J)"] [:kp "LC(K)"] [:kp "LC(L)"]]
        [:trans :trans :trans]]
-      :right-override
-      [nil
-       [[:ue_lt] [:ue_rbrace] [:ue_lbrace] [:ue_gt] :* :*]
-       [[:kp "LC(H)"] [:kp "LC(J)"] [:kp "LC(K)"] [:kp "LC(L)"] :* :*]
+       :right-override
+      [[[:kp "LA(H)"] [:kp "LA(J)"] [:kp "LA(K)"] [:kp "LA(L)"] [:tmux_lt_e] [:tmux_gt_e]]
+       [[:ue_lt] [:ue_rbrace] [:ue_lbrace] [:ue_gt] [:tmux_lt_p] [:tmux_gt_p]]
+       [[:kp "LC(H)"] [:kp "LC(J)"] [:kp "LC(K)"] [:kp "LC(L)"] [:tmux_lt_f] [:tmux_gt_f]]
        nil]})}]]}
